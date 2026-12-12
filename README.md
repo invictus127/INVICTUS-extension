@@ -50,6 +50,8 @@ To show INVICTUS on **every** new tab instead:
 3. Save, then press the refresh icon on the INVICTUS card in `chrome://extensions`.
 
 To go back, delete that line and refresh again.
+<img width="1892" height="862" alt="image" src="https://github.com/user-attachments/assets/99e369d5-68af-44ad-a0a6-30f7ccf855fe" />
+
 
 ## Save pages and links
 Right-click any page or link in Chrome and choose **Save to INVICTUS**. Saved items appear in the **Saved** tab. You can also paste a link there, or star any story.
@@ -65,6 +67,8 @@ Each time it opens, it shows the last saved edition at once, then fetches fresh 
 ## Settings
 Click **Settings** on the page to change your name, focus field, interests, look, layout, sources (untick to disable, or add your own feed), extra skills to track, front-page boxes, your own quotes, and to export or import a backup.
 <img width="1651" height="863" alt="image" src="https://github.com/user-attachments/assets/4dd0af9d-0d72-46a7-9fff-7a3edc04cc04" />
+<img width="1895" height="857" alt="image" src="https://github.com/user-attachments/assets/b92a51e8-597a-4d89-90a6-d6a217621a7f" />
+
 
 
 ## Troubleshooting
