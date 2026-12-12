@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="light" data-tone="newsprint">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INVICTUS</title>
+<link rel="stylesheet" href="newtab.css">
+<script src="look.js"></script>
+</head>
+<body>
+<div class="page">
+  <header class="mast">
+    <div class="mast-top"><span id="edition"></span><span id="status"></span></div>
+    <h1>INVICTUS</h1>
+    <div class="mast-sub"><span id="date"></span><span id="greet"></span></div>
+    <nav class="rule"><span id="tabs"></span><span class="sp"></span><button id="refresh">Refresh</button><button id="settings">Settings</button></nav>
+  </header>
+
+  <div class="pane" id="pane-today">
+    <section class="strip">
+      <div class="qwrap"><blockquote id="quote"></blockquote><div class="qtools"><button id="qnew" class="ghost" type="button">&#8635; New quote</button><span id="qsrc"></span></div></div>
+      <div class="remind"><h3>Reminders</h3><ul id="remlist"></ul>
+        <form id="remform" class="row"><input id="rem-text" placeholder="Add a reminder" maxlength="120" required><input id="rem-date" type="date" title="Optional date"><button>Add</button></form></div>
+    </section>
+    <section><h2>Front page</h2><div class="front">
+      <div class="leadcol">
+        <div id="lead"></div>
+        <div class="widgets" id="widgets">
+          <div class="box card wide" id="w-word">
+            <div class="wh">Word of the day</div>
+            <div id="word-b"></div>
+          </div>
+          <div class="box card wide" id="w-hist">
+            <div class="wh" id="hist-h">On this day</div>
+            <div id="hist-l"></div>
+          </div>
+        </div>
+      </div>
+      <div id="side"></div>
+    </div></section>
+    <div class="cols">
+      <section><h2>Silicon, hardware &amp; 5G</h2><div id="silicon-l"></div></section>
+      <section><h2>Startups &amp; tech</h2><div id="startups-l"></div></section>
+      <section><h2>World &amp; business</h2><div id="world-l"></div></section>
+    </div>
+    <div class="cols two">
+      <section><h2>Tech jobs &amp; employment</h2><div id="jobs-l"></div></section>
+      <section><h2>Fun &amp; curiosity</h2><div id="fun-l"></div></section>
+    </div>
+  </div>
+
+  <div class="pane" id="pane-opps" hidden>
+    <div class="cols two">
+      <section><h2>New internships</h2><div id="interns-l"></div></section>
+      <section><h2>Hackathons</h2><div id="hacks-l"></div></section>
+    </div>
+    <section><h2>Find more, fresh from the source</h2>
+      <p class="note">These open live searches (past week, filtered to your focus field), so you always see the newest listings on each site.</p>
+      <div id="find"></div>
+    </section>
+  </div>
+
+  <div class="pane" id="pane-learn" hidden>
+    <section><h2>Skills in demand</h2><p class="note">Counted from today&rsquo;s headlines, research and job listings. A signal of what the industry is talking about, not a salary survey.</p><div id="skills"></div></section>
+    <section><h2>Research desk</h2><div class="grid" id="research-l"></div></section>
+  </div>
+
+  <div class="pane" id="pane-saved" hidden>
+    <section><h2>Saved links</h2>
+      <form id="bmform" class="row"><input id="bm-url" placeholder="Paste a link (https://...)" required><input id="bm-title" placeholder="Title (optional)"><button>Save</button></form>
+      <p class="note">Tip: right-click any page or link in Chrome and choose <b>Save to INVICTUS</b>. Click the toolbar icon any time to open INVICTUS.</p>
+      <div id="bm-list"></div>
+    </section>
+  </div>
+
+  <footer>
+    <details><summary>Source status</summary><div id="sources"></div></details>
+    <p id="ver" class="note"></p>
+    <p>Headlines and snippets come from the sources linked on every item. Nothing is generated or invented. Confirm deadlines and eligibility on the original page.</p>
+  </footer>
+</div>
+
+<dialog id="dlg">
+  <form method="dialog">
+    <h3>Settings</h3>
+    <fieldset><legend>You</legend>
+      <label>Your name<input id="s-name" maxlength="40"></label>
+      <label>Focus field (used for opportunity searches)<input id="s-field" maxlength="60" placeholder="e.g. electronics VLSI 5G"></label>
+      <label>Interests, comma separated (matching stories rank higher)<textarea id="s-int" rows="3"></textarea></label>
+    </fieldset>
+    <fieldset><legend>Look</legend>
+      <label>Paper tone (each has a light and dark version)<select id="s-tone"><option value="newsprint">Newsprint (aged)</option><option value="cream">Cream (bright)</option><option value="sepia">Sepia (dark tan)</option><option value="grey">Grey</option><option value="white">Clean white</option></select></label>
+      <label>Mode<select id="s-mode"><option value="auto">Match my device</option><option value="light">Always light</option><option value="dark">Always dark</option></select></label>
+      <label>Text size: <span id="s-size-v"></span><input id="s-size" type="range" min="80" max="140" step="5"></label>
+    </fieldset>
+    <fieldset><legend>Layout</legend>
+      <label>Stories per section<select id="s-n"><option>3</option><option>4</option><option>5</option><option>6</option><option>8</option></select></label>
+      <div class="note">Tab order (use the arrows)</div>
+      <ol id="s-order"></ol>
+      <label class="chk"><input type="checkbox" id="s-first"> Always open on the first tab</label>
+    </fieldset>
+    <fieldset><legend>Sources</legend>
+      <label class="chk"><input type="checkbox" id="s-filter"> Hide tech stories that do not match my interests</label>
+      <div class="note">Untick a source to stop using it.</div>
+      <div id="s-sources" class="srclist"></div>
+      <div class="note">Add your own RSS or Atom feed</div>
+      <div class="row"><input id="c-name" placeholder="Name" maxlength="40"><select id="c-sec"><option value="silicon">Silicon, hardware &amp; 5G</option><option value="startups">Startups &amp; tech</option><option value="world">World &amp; business</option><option value="jobs">Tech jobs</option><option value="fun">Fun</option><option value="research">Research</option></select></div>
+      <div class="row" style="margin-top:6px"><input id="c-url" placeholder="https://example.com/feed"><button type="button" id="c-add">Add</button></div>
+      <div class="note" id="c-msg"></div>
+    </fieldset>
+    <fieldset><legend>Front-page boxes</legend>
+      <label class="chk"><input type="checkbox" id="s-wword"> Word of the day</label>
+      <label class="chk"><input type="checkbox" id="s-whist"> On this day in history</label>
+    </fieldset>
+    <fieldset><legend>Skills and backup</legend>
+      <label>Extra skills to track in Learn (comma separated)<input id="s-skills" placeholder="e.g. MATLAB, Cadence, Zephyr"></label>
+      <div class="row"><button type="button" id="s-export">Export backup</button><button type="button" id="s-import-btn">Import backup</button></div>
+      <input type="file" id="s-import" accept=".json" hidden>
+    </fieldset>
+    <fieldset><legend>Daily quote</legend>
+      <label>Your own quotes, one per line<textarea id="s-quotes" rows="4" placeholder="Type a quote you like..."></textarea></label>
+      <label class="chk"><input type="checkbox" id="s-qonly"> Use only my quotes (if I have added any)</label>
+    </fieldset>
+    <div class="row"><button value="save">Save</button><button type="button" id="s-reset">Reset interests</button><button value="cancel">Close</button></div>
+  </form>
+</dialog>
+<script src="newtab.js"></script>
+</body>
+</html>
