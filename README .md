@@ -1,6 +1,8 @@
 # INVICTUS (v1.9.0)
 
 A personal newspaper that opens when you start Chrome. Free, no account, no API keys.
+<img width="1896" height="870" alt="image" src="https://github.com/user-attachments/assets/de8e450c-6927-480d-9bf8-6a3f0cb98a01" />
+
 
 ## What you get
 - **Front page and sections:** live headlines on silicon, hardware and 5G, startups and tech, world and business, jobs, and fun, ranked by your interests. New stories are marked since your last visit.
@@ -18,6 +20,7 @@ A personal newspaper that opens when you start Chrome. Free, no account, no API 
 3. Turn on **Developer mode** (switch at the top right).
 4. Click **Load unpacked** and choose the INVICTUS folder.
 5. INVICTUS appears in your list of extensions.
+<img width="1917" height="158" alt="image" src="https://github.com/user-attachments/assets/5795eac4-3351-4ac1-9bae-09e21c08829d" />
 
 ## Update
 1. Replace the old files in your INVICTUS folder with the new ones.
@@ -30,6 +33,8 @@ Pinning puts the INVICTUS icon next to the address bar, so you can open it with 
 1. Click the **puzzle-piece icon** (Extensions) at the top right of Chrome, next to the address bar.
 2. Find **INVICTUS** in the list.
 3. Click the **pin icon** next to it. The icon now stays visible in the toolbar.
+   <img width="390" height="187" alt="image" src="https://github.com/user-attachments/assets/912259d6-aed4-46ae-a384-1f87f1012a44" />
+
 
 To unpin, open the same menu and click the pin icon again. You can also drag the icon left or right to reorder it.
 
@@ -59,6 +64,8 @@ Each time it opens, it shows the last saved edition at once, then fetches fresh 
 
 ## Settings
 Click **Settings** on the page to change your name, focus field, interests, look, layout, sources (untick to disable, or add your own feed), extra skills to track, front-page boxes, your own quotes, and to export or import a backup.
+<img width="1651" height="863" alt="image" src="https://github.com/user-attachments/assets/4dd0af9d-0d72-46a7-9fff-7a3edc04cc04" />
+
 
 ## Troubleshooting
 - **A section is empty:** open **Source status** at the bottom of the page to see which source failed, then press **Refresh**.
